@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": []
+  },
+  "model": "opus",
+  "statusLine": {
+    "type": "command",
+    "command": "python3 ~/.claude/statusline.py"
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "ponytail@ponytail": true,
+    "session-report@claude-plugins-official": true,
+    "herma@herma": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "herma": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/tighug/herma.git"
+      }
+    }
+  },
+  "outputStyle": "Explanatory",
+  "language": "japanese",
+  "effortLevel": "high",
+  "advisorModel": "opus",
+  "tui": "fullscreen",
+  "skipDangerousModePermissionPrompt": true,
+  "agentPushNotifEnabled": true
+}

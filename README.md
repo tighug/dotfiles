@@ -8,7 +8,18 @@ tighug 個人用の dotfiles。主な対象環境は Windows 上の WSL2 (Ubuntu
 curl -L raw.githubusercontent.com/tighug/dotfiles/main/install.sh | zsh
 ```
 
-`.zshrc`、`.gitconfig`、`.vimrc`、`.config/`、`.zsh/` を `$HOME` にシンボリックリンクする。
+`.zshrc`、`.gitconfig`、`.vimrc`、`.config/`、`.zsh/`、`.claude/` 配下の設定を `$HOME` にシンボリックリンクする。
+
+### Windows 側の Claude Code
+
+Windows ネイティブの Claude Code にも同じ `.claude/` 配下の設定（`CLAUDE.md`、`settings.json`、`statusline.py`）を使わせるため、Windows 側にも clone して `install.ps1` を実行する。開発者モードを有効にした PowerShell 7 か、管理者として起動した PowerShell で実行する。
+
+```powershell
+git clone https://github.com/tighug/dotfiles.git $HOME\dotfiles
+powershell -ExecutionPolicy Bypass -File $HOME\dotfiles\install.ps1
+```
+
+WSL 側と Windows 側の clone は別物なので、片方で push したらもう片方で `git pull` する。
 
 ## 管理対象外のファイル
 

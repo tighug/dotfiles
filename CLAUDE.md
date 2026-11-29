@@ -13,7 +13,18 @@ tighug 個人用の dotfiles リポジトリ。設定ファイルは `install.sh
 curl -L raw.githubusercontent.com/tighug/dotfiles/main/install.sh | zsh
 ```
 
-インストールスクリプトは `.zshrc`、`.gitconfig`、`.vimrc`、`.config/`、`.zsh/`、`.claude/statusline.py`、`.claude/CLAUDE.md` をホームディレクトリにシンボリックリンクする。リンク先にシンボリックリンクでない実体が既にある場合はタイムスタンプ付きでバックアップしてから上書きするため、再実行しても安全。注意: `.wezterm.lua` は install スクリプトの管理対象**外**で、Windows ホスト側へ手動で配置する必要がある。
+インストールスクリプトは `.zshrc`、`.gitconfig`、`.vimrc`、`.config/`、`.zsh/`、`.claude/statusline.py`、`.claude/CLAUDE.md`、`.claude/settings.json` をホームディレクトリにシンボリックリンクする。リンク先にシンボリックリンクでない実体が既にある場合はタイムスタンプ付きでバックアップしてから上書きするため、再実行しても安全。注意: `.wezterm.lua` は install スクリプトの管理対象**外**で、Windows ホスト側へ手動で配置する必要がある。
+
+### Windows 側（Claude Code のみ）
+
+Windows ネイティブの Claude Code も同じ設定を使うため、Windows 側にも `C:\Users\<user>\dotfiles` として clone し、`install.ps1` で `.claude/` 配下の 3 ファイルを `C:\Users\<user>\.claude\` にシンボリックリンクする。シンボリックリンクの作成には、開発者モードを有効にした PowerShell 7 か、管理者として起動した PowerShell が必要。
+
+```powershell
+git clone https://github.com/tighug/dotfiles.git $HOME\dotfiles
+powershell -ExecutionPolicy Bypass -File $HOME\dotfiles\install.ps1
+```
+
+WSL 側と Windows 側の clone は独立しているため、片方で commit / push したら、もう片方で `git pull` する。
 
 ## アーキテクチャ
 
@@ -33,12 +44,13 @@ curl -L raw.githubusercontent.com/tighug/dotfiles/main/install.sh | zsh
 | gh | `.config/gh/config.yml` | GitHub CLI（HTTPS、`pr checkout` の `co` エイリアス） |
 | git | `.config/git/ignore` | グローバル gitignore（`.claude/settings.local.json` を除外） |
 | mimeapps.list | `.config/mimeapps.list` | `claude-cli://` スキームハンドラーの登録 |
-| Claude Code | `.claude/statusline.py`, `.claude/CLAUDE.md` | カスタムステータスライン、グローバル指示 |
+| Claude Code | `.claude/statusline.py`, `.claude/CLAUDE.md`, `.claude/settings.json` | カスタムステータスライン、グローバル指示、ユーザー設定（WSL・Windows 共通） |
 
 ## Claude Code 連携
 
 - **zsh**: `CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1` で Claude のターミナルタイトル変更を抑制
 - **mimeapps.list**: `claude-cli://` URL スキームハンドラーを登録
+- **WSL・Windows 共通化**: `.claude/` 配下は両 OS で同じファイルを使う。`settings.json` に OS 固有の絶対パスを書かない（`statusLine` は `~/.claude/statusline.py` で参照する）。`.gitattributes` で改行を LF に固定し、`statusline.py` は Windows の cp932 既定を避けるため入出力を UTF-8 に固定している
 - **エイリアス**: `cc`=`claude`, `ccd`=`claude --dangerously-skip-permissions`, `cca`=`claude --enable-auto-mode`
 
 ## 変更の反映

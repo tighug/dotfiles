@@ -268,6 +268,9 @@ def _selftest():
 
 
 if __name__ == '__main__':
+    # Windows の Python は既定で cp932 入出力になり、点字や Nerd Font の文字で落ちる
+    sys.stdin.reconfigure(encoding='utf-8')
+    sys.stdout.reconfigure(encoding='utf-8')
     if '--selftest' in sys.argv:
         _selftest()
     else:

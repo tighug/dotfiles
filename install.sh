@@ -28,7 +28,7 @@ for i in ${items[@]}; do
 done
 
 mkdir -p "${HOME}/.claude"
-claude_items=(".claude/statusline.py" ".claude/CLAUDE.md")
+claude_items=(".claude/statusline.py" ".claude/CLAUDE.md" ".claude/settings.json")
 for i in ${claude_items[@]}; do
     target="${HOME}/$i"
     if [[ -e "${target}" && ! -L "${target}" ]]; then
