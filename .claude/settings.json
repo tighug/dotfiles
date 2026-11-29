@@ -9,7 +9,6 @@
   },
   "enabledPlugins": {
     "ponytail@ponytail": true,
-    "session-report@claude-plugins-official": true,
     "herma@herma": true
   },
   "extraKnownMarketplaces": {
