@@ -17,11 +17,12 @@ curl -L raw.githubusercontent.com/tighug/dotfiles/main/install.sh | zsh
 
 ### Windows 側（Claude Code のみ）
 
-Windows ネイティブの Claude Code も同じ設定を使うため、Windows 側にも `C:\Users\<user>\dotfiles` として clone し、`install.ps1` で `.claude/` 配下の 3 ファイルを `C:\Users\<user>\.claude\` にシンボリックリンクする。シンボリックリンクの作成には、開発者モードを有効にした PowerShell 7 か、管理者として起動した PowerShell が必要。
+Windows ネイティブの Claude Code も同じ設定を使うため、Windows 側にも `C:\Users\<user>\dotfiles` として clone し、Git Bash で `install-windows.sh` を実行して `.claude/` 配下の 3 ファイルを `C:\Users\<user>\.claude\` にシンボリックリンクする。Windows ネイティブのシンボリックリンクを作るため、Windows の開発者モードを有効にするか、Git Bash を管理者として起動する必要がある（`MSYS=winsymlinks:nativestrict` により、作れないときはコピーせずに失敗する）。
 
-```powershell
-git clone https://github.com/tighug/dotfiles.git $HOME\dotfiles
-powershell -ExecutionPolicy Bypass -File $HOME\dotfiles\install.ps1
+```bash
+# Git Bash で実行する
+git clone https://github.com/tighug/dotfiles.git ~/dotfiles
+bash ~/dotfiles/install-windows.sh
 ```
 
 WSL 側と Windows 側の clone は独立しているため、片方で commit / push したら、もう片方で `git pull` する。

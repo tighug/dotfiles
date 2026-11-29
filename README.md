@@ -12,11 +12,12 @@ curl -L raw.githubusercontent.com/tighug/dotfiles/main/install.sh | zsh
 
 ### Windows 側の Claude Code
 
-Windows ネイティブの Claude Code にも同じ `.claude/` 配下の設定（`CLAUDE.md`、`settings.json`、`statusline.py`）を使わせるため、Windows 側にも clone して `install.ps1` を実行する。開発者モードを有効にした PowerShell 7 か、管理者として起動した PowerShell で実行する。
+Windows ネイティブの Claude Code にも同じ `.claude/` 配下の設定（`CLAUDE.md`、`settings.json`、`statusline.py`）を使わせるため、Windows 側にも Git Bash で clone して `install-windows.sh` を実行する。Windows の開発者モードを有効にするか、Git Bash を管理者として起動しておく必要がある。
 
-```powershell
-git clone https://github.com/tighug/dotfiles.git $HOME\dotfiles
-powershell -ExecutionPolicy Bypass -File $HOME\dotfiles\install.ps1
+```bash
+# Git Bash で実行する
+git clone https://github.com/tighug/dotfiles.git ~/dotfiles
+bash ~/dotfiles/install-windows.sh
 ```
 
 WSL 側と Windows 側の clone は別物なので、片方で push したらもう片方で `git pull` する。
