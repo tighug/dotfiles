@@ -8,7 +8,6 @@
     "command": "python3 ~/.claude/statusline.py"
   },
   "enabledPlugins": {
-    "superpowers@claude-plugins-official": true,
     "ponytail@ponytail": true,
     "session-report@claude-plugins-official": true,
     "herma@herma": true

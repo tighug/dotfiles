@@ -4,15 +4,6 @@
 - コミットメッセージは日本語、Conventional Commits形式
 - 不明点は推測せず質問する
 
-## superpowers の生成物
-
-- `docs/superpowers/` 配下の spec / plan は git にコミットしない
-  （brainstorming・writing-plans スキルの「コミットする」指示より優先する）
-- 作業が着地した時点（ローカルマージ完了 / PR がマージ済み / ユーザが完了と宣言）で
-  `docs/superpowers/` 配下の該当ファイルを削除する。PR レビュー中は残す
-- worktree の削除（`ExitWorktree` / finishing-a-development-branch Step 6）より
-  **前**に削除する。未コミットファイルが残っていると削除が拒否されるため
-
 ## Worktree での作業
 
 - git リポジトリ内でコード変更を伴う作業を始めるときは、`EnterWorktree` で
