@@ -1,3 +1,6 @@
+# OS アイコンをディレクトリの左に出す（$all は明示したモジュールを重複表示しない）
+format = "$os$all"
+
 [cmd_duration]
 disabled = true
 
@@ -10,6 +13,8 @@ disabled = true
 # 実行環境の OS アイコン（WSL は Ubuntu、Git Bash は Windows と判定される）
 [os]
 disabled = false
+# os モジュールの色は OS ごとに分けられないので、WSL 用のこのファイルは Ubuntu の色にする
+style = "bold #E95420"
 
 [os.symbols]
 Windows = " "
