@@ -6,3 +6,11 @@ disabled = true
 
 [username]
 disabled = true
+
+# 実行環境の OS アイコン（WSL は Ubuntu、Git Bash は Windows と判定される）
+[os]
+disabled = false
+
+[os.symbols]
+Windows = " "
+Ubuntu = " "
